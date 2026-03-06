@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 import rclpy
 from rclpy.node import Node
-from geometry_msgs.msg import PointStamped
+from geometry_msgs.msg import Point
 import numpy as np
 import random
+from visualization_msgs.msg import Marker 
 
 
 def fk(theta):
@@ -49,28 +50,51 @@ class WorkspaceNode(Node):
 
     def __init__(self):
         super().__init__('workspace_node')
-        self.publisher_ = self.create_publisher(PointStamped, 'workspace', 10)
-        # Publish at 100 Hz
-        self.timer = self.create_timer(0.01, self.publish_point)
+        self.publisher_ = self.create_publisher(Marker,'workspace_marker',10)
 
-    def publish_point(self):
+        # Publish at 100 Hz
+        self.timer = self.create_timer(0.01, self.publish_workspace)
+
+        self.marker = Marker()
+        self.marker.header.frame_id = "base"
+        self.marker.ns = "workspace"
+        self.marker.id = 0
+        self.marker.type = Marker.POINTS
+        self.marker.action = Marker.ADD
+
+        self.marker.scale.x = 0.005
+        self.marker.scale.y = 0.005
+
+        self.marker.color.r = 0.0
+        self.marker.color.g = 1.0
+        self.marker.color.b = 0.0
+        self.marker.color.a = 1.0
+
+    def publish_workspace(self):
+
         theta = [random.uniform(-np.pi, np.pi) for _ in range(5)]
+
         x, y, z = fk(theta)
 
-        msg = PointStamped()
-        msg.header.frame_id = "base"
-        msg.header.stamp = self.get_clock().now().to_msg()
-        msg.point.x = float(x)
-        msg.point.y = float(y)
-        msg.point.z = float(z)
+        p = Point()
+        p.x = float(x)
+        p.y = float(y)
+        p.z = float(z)
+        self.marker.points.append(p)
 
-        self.publisher_.publish(msg)
+        self.marker.header.stamp = self.get_clock().now().to_msg()
+
+        self.publisher.publish(self.marker)
 
 
 def main(args=None):
+
     rclpy.init(args=args)
+
     node = WorkspaceNode()
+
     rclpy.spin(node)
+
     node.destroy_node()
     rclpy.shutdown()
 
