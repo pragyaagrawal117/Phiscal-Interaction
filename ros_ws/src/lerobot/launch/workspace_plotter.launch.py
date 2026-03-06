@@ -14,7 +14,7 @@ def generate_launch_description():
         ),
         # Launch RViz automatically
         ExecuteProcess(
-            cmd=['rviz2', '-d', '/path/to/your/rviz/config.rviz'],
+            cmd=['rviz2', '-d', 'rviz_basic_settings.rviz'],
             output='screen'
         )
     ])
