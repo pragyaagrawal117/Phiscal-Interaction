@@ -9,7 +9,7 @@
     <color rgba="0.1 0.1 0.1 1.0"/>
   </material>
 
-  <link name="base"/>
+  <link name="world"/>
 
   <!-- Link base -->
   <link name="base">
