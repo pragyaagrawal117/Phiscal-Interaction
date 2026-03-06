@@ -3,6 +3,7 @@ from rclpy.node import Node
 from geometry_msgs.msg import PointStamped
 import numpy as np
 import random
+import matplotlib.pyplot as plt
 
 
 def fk(theta):
@@ -41,6 +42,32 @@ def fk(theta):
     z = T[2,3]
 
     return x, y, z
+
+
+# num_points = 5000
+
+# xs, ys, zs = [], [], []
+
+# for _ in range(num_points):
+#     theta = [random.uniform(-np.pi, np.pi) for _ in range(5)]
+#     x, y, z = fk(theta)
+#     xs.append(x)
+#     ys.append(y)
+#     zs.append(z)
+
+# # 3D Plot
+# fig = plt.figure()
+# ax = fig.add_subplot(111, projection='3d')
+
+# ax.scatter(xs, ys, zs, c='blue', marker='o', s=1)
+
+# ax.set_xlabel('X [m]')
+# ax.set_ylabel('Y [m]')
+# ax.set_zlabel('Z [m]')
+# ax.set_title('5R Robot Workspace')
+
+# ax.view_init(elev=30, azim=45)  # adjust view angle
+# plt.show()
 
 
 class WorkspaceNode(Node):
