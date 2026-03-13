@@ -22,7 +22,8 @@ setup(
         'console_scripts': [
             'example_pos_traj = python_controllers.example_pos_traj:main',
             'example_vel_traj = python_controllers.example_vel_traj:main',
-            'workspace_plotter = python_controllers.workspace_plotter:main'
+            'workspace_plotter = python_controllers.workspace_plotter:main',
+            'pick_place = python_controllers.pick_place:main'
         ],
     },
 )
