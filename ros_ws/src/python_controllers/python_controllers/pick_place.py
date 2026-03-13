@@ -13,12 +13,12 @@ class PickPlace(Node):
         self.publisher = self.create_publisher(JointTrajectory, 'joint_cmds', 10)
 
         self.joint_names = [
-            "joint_1",
-            "joint_2",
-            "joint_3",
-            "joint_4",
-            "joint_5",
-            "gripper"
+            "Shoulder_Rotation",
+            "Shoulder_Pitch",
+            "Elbow",
+            "Wrist_Pitch",
+            "Wrist_Roll",
+            "Gripper"
         ]
 
         self._HOME = [
@@ -45,19 +45,21 @@ class PickPlace(Node):
         ]
 
         self.step = 0
-        self.timer = self.create_timer(3.0, self.next_step)
-
+        self.timer = self.create_timer(0.1, self.next_step)
+    
     def next_step(self):
 
         if self.step >= len(self.sequence):
             return
 
         msg = JointTrajectory()
+        msg.header.stamp = self.get_clock().now().to_msg()
         msg.joint_names = self.joint_names
 
         point = JointTrajectoryPoint()
         point.positions = self.sequence[self.step]
         point.time_from_start.sec = 2
+        point.time_from_start.nanosec = 0
 
         msg.points = [point]
 
